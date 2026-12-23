@@ -22,7 +22,7 @@ namespace FinalApi.Test.Utils
         public async Task<ApiResponse> GetUserInfoClaims(ApiRequestOptions options)
         {
             options.HttpMethod = HttpMethod.Get;
-            options.ApiPath = "/investments/userinfo";
+            options.ApiPath = "/userinfo";
 
             var metrics = new ApiResponseMetrics("getUserInfoClaims");
             return await this.CallApi(options, metrics);
@@ -31,7 +31,7 @@ namespace FinalApi.Test.Utils
         public async Task<ApiResponse> GetCompanies(ApiRequestOptions options)
         {
             options.HttpMethod = HttpMethod.Get;
-            options.ApiPath = "/investments/companies";
+            options.ApiPath = "/companies";
 
             var metrics = new ApiResponseMetrics("getCompanies");
             return await this.CallApi(options, metrics);
@@ -40,7 +40,7 @@ namespace FinalApi.Test.Utils
         public async Task<ApiResponse> GetCompanyTransactions(ApiRequestOptions options, int companyId)
         {
             options.HttpMethod = HttpMethod.Get;
-            options.ApiPath = $"/investments/companies/{companyId}/transactions";
+            options.ApiPath = $"/companies/{companyId}/transactions";
 
             var metrics = new ApiResponseMetrics("getCompanyTransactions");
             return await this.CallApi(options, metrics);

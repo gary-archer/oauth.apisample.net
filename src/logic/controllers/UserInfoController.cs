@@ -8,7 +8,7 @@ namespace FinalApi.Logic.Controllers
     /*
      * This user info is separate to the OpenID Connect user info that returns core user attributes
      */
-    [Route("investments/userinfo")]
+    [Route("userinfo")]
     public class UserInfoController : Controller
     {
         /*

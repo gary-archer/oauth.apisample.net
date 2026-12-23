@@ -12,7 +12,7 @@
     /*
      * A controller for our company resources
      */
-    [Route("investments/companies")]
+    [Route("companies")]
     public class CompanyController : Controller
     {
         private readonly CompanyService service;
