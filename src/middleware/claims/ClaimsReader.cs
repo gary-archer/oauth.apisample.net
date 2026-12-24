@@ -29,6 +29,24 @@ namespace FinalApi.Middleware.Claims
         }
 
         /*
+         * All API requests after a user authenticates use written to API logs with the same session ID
+         */
+        public static string GetSessionId(JwtClaims claims)
+        {
+            string[] claimNames = ["delegation_id", "delegationId", "sid"];
+            foreach (var claimName in claimNames)
+            {
+                var value = ClaimsReader.GetStringClaim(claims, claimName, false);
+                if (!string.IsNullOrEmpty(value))
+                {
+                    return value;
+                }
+            }
+
+            return string.Empty;
+        }
+
+        /*
          * Return a mandatory integer claim
          */
         public static int GetIntegerClaim(JwtClaims claims, string name, bool required = true)

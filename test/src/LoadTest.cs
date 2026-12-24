@@ -25,7 +25,7 @@ namespace FinalApi.Test
 
         // Private class members
         private readonly ApiClient apiClient;
-        private readonly string delegationId;
+        private readonly string sessionId;
         private int numApiRequests;
         private int totalCount;
         private int errorCount;
@@ -43,7 +43,7 @@ namespace FinalApi.Test
             this.apiClient = new ApiClient(apiBaseUrl, useProxy);
 
             // Create a mock delegation ID for testing
-            this.delegationId = Guid.NewGuid().ToString();
+            this.sessionId = Guid.NewGuid().ToString();
 
             // Initialise other fields
             this.numApiRequests = 100;
@@ -61,7 +61,7 @@ namespace FinalApi.Test
             // Show a startup message
             Console.WriteLine();
             var startTime = DateTime.UtcNow;
-            this.OutputMessage(colorBlue, $"Load test session {this.delegationId} starting at {startTime.ToString("s")}");
+            this.OutputMessage(colorBlue, $"Load test session {this.sessionId} starting at {startTime.ToString("s")}");
 
             // Show headings for API requests
             string[] headings =
@@ -86,7 +86,7 @@ namespace FinalApi.Test
             var timeTaken = (endTime - startTime).TotalMilliseconds;
             this.OutputMessage(
                 colorBlue,
-                $"Load test session {this.delegationId} completed in {timeTaken} milliseconds: {this.errorCount} errors from {this.totalCount} requests");
+                $"Load test session {this.sessionId} completed in {timeTaken} milliseconds: {this.errorCount} errors from {this.totalCount} requests");
             Console.WriteLine();
 
             // Assert expected results
@@ -99,9 +99,8 @@ namespace FinalApi.Test
          */
         private IList<string> GetAccessTokens()
         {
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.delegationId;
 
             var tokens = new List<string>();
             for (int index = 0; index < 5; index++)

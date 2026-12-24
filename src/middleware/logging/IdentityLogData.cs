@@ -9,7 +9,7 @@ namespace FinalApi.Middleware.Logging
     {
         public required string UserId { get; set; }
 
-        public required string DelegationId { get; set; }
+        public required string SessionId { get; set; }
 
         public required string ClientId { get; set; }
 

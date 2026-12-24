@@ -53,9 +53,8 @@ namespace FinalApi.Test
         public async Task CallApi_Returns401_ForExpiredJwt()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             jwtOptions.ExpiryMinutes = -30;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
@@ -78,9 +77,8 @@ namespace FinalApi.Test
         public async Task CallApi_Returns401_ForInvalidIssuer()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             jwtOptions.Issuer = "https://otherissuer.com";
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
@@ -103,9 +101,8 @@ namespace FinalApi.Test
         public async Task CallApi_Returns401_ForInvalidAudience()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             jwtOptions.Audience = "api.other.com";
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
@@ -131,9 +128,8 @@ namespace FinalApi.Test
             {
                 // Get an access token signed with a malicious token signing key
                 var jwk = new Jwk(keypair, true);
-                var jwtOptions = new MockTokenOptions();
+                var jwtOptions = new MockTokenOptions(this.fixture);
                 jwtOptions.UseStandardUser();
-                jwtOptions.DelegationId = this.fixture.DelegationId;
                 var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions, jwk);
 
                 // Call the API and ensure a 401 response
@@ -156,9 +152,8 @@ namespace FinalApi.Test
         public async Task CallApi_Returns403_ForInvalidScope()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             jwtOptions.Scope = "openid profile";
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
@@ -181,9 +176,8 @@ namespace FinalApi.Test
         public async Task CallApi_ReturnsSupportable500Error_ForErrorRehearsalRequest()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -206,9 +200,8 @@ namespace FinalApi.Test
         public async Task GetUserInfo_ReturnsSingleRegion_ForStandardUser()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -231,9 +224,8 @@ namespace FinalApi.Test
         public async Task GetUserInfo_ReturnsAllRegions_ForAdminUser()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseAdminUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -255,9 +247,8 @@ namespace FinalApi.Test
         public async Task GetCompanies_ReturnsTwoItems_ForStandardUser()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -278,9 +269,8 @@ namespace FinalApi.Test
         public async Task GetCompanies_ReturnsAllItems_ForAdminUser()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseAdminUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -301,9 +291,8 @@ namespace FinalApi.Test
         public async Task GetTransactions_ReturnsAllowedItems_ForCompaniesMatchingTheRegionClaim()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API
@@ -325,9 +314,8 @@ namespace FinalApi.Test
         public async Task GetTransactions_ReturnsNotFoundForUser_ForCompaniesNotMatchingTheRegionClaim()
         {
             // Get an access token for the end user of this test
-            var jwtOptions = new MockTokenOptions();
+            var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.DelegationId = this.fixture.DelegationId;
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API

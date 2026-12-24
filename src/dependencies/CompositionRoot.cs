@@ -123,7 +123,6 @@
             // Register a cache for extra values from the API's own data
             var claimsCache = new ClaimsCache(
                 cache,
-                this.configuration!.OAuth.ClaimsCacheTimeToLiveMinutes,
                 container);
             this.services.AddSingleton(claimsCache);
 

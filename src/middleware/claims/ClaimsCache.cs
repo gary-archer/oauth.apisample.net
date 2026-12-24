@@ -17,13 +17,10 @@ namespace FinalApi.Middleware.Claims
         private readonly int timeToLiveMinutes;
         private readonly ILogger debugLogger;
 
-        public ClaimsCache(
-            IDistributedCache cache,
-            int timeToLiveMinutes,
-            ServiceProvider container)
+        public ClaimsCache(IDistributedCache cache, ServiceProvider container)
         {
             this.cache = cache;
-            this.timeToLiveMinutes = timeToLiveMinutes;
+            this.timeToLiveMinutes = 15;
             this.debugLogger = container.GetService<ILoggerFactory>()!.CreateLogger<ClaimsCache>();
         }
 

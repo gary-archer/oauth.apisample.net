@@ -97,7 +97,7 @@ namespace FinalApi.Middleware.OAuth
             var data = new IdentityLogData()
             {
                 UserId = ClaimsReader.GetStringClaim(claims, ClaimNames.Subject, false),
-                DelegationId = ClaimsReader.GetStringClaim(claims, this.configuration.DelegationIDClaimName, false),
+                SessionId = ClaimsReader.GetSessionId(claims),
                 ClientId = ClaimsReader.GetStringClaim(claims, ClaimNames.ClientId, false),
                 Scope = ClaimsReader.GetStringClaim(claims, ClaimNames.Scope, false),
                 Claims = new JsonObject

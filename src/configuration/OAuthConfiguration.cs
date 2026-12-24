@@ -19,11 +19,5 @@ namespace FinalApi.Configuration
 
         // The endpoint from which to download the token signing public key
         public required string JwksEndpoint { get; set; }
-
-        // The access token claim that the API uses as a session ID
-        public required string DelegationIDClaimName { get; set; }
-
-        // Optional claims caching configuration
-        public required int ClaimsCacheTimeToLiveMinutes { get; set; }
     }
 }

@@ -40,12 +40,10 @@
     ]
   },
   "oauth": {
-    "issuer":                       "https://login.authsamples-dev.com",
-    "audience":                     "api.authsamples.com",
-    "algorithm":                    "RS256",
-    "scope":                        "investments",
-    "jwksEndpoint":                 "https://login.authsamples-dev.com:447/.well-known/jwks.json",
-    "delegationIdClaimName":        "origin_jti",
-    "claimsCacheTimeToLiveMinutes": 15
+    "issuer":       "https://login.authsamples-dev.com",
+    "audience":     "api.authsamples.com",
+    "algorithm":    "RS256",
+    "scope":        "investments",
+    "jwksEndpoint": "https://login.authsamples-dev.com:447/.well-known/jwks.json"
   }
 }

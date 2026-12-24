@@ -23,8 +23,8 @@ namespace FinalApi.Test
             var apiBaseUrl = "https://api.authsamples-dev.com:446";
             this.ApiClient = new ApiClient(apiBaseUrl, useProxy);
 
-            // Create a lock delegation ID for testing
-            this.DelegationId = Guid.NewGuid().ToString();
+            // Create a session ID for all API requests
+            this.SessionId = Guid.NewGuid().ToString();
         }
 
         // An HTTPS server and a JOSE library act as the mock authorization server
@@ -33,8 +33,8 @@ namespace FinalApi.Test
         // The API client
         public ApiClient ApiClient { get; private set; }
 
-        // A mock delegation ID
-        public string DelegationId { get; private set; }
+        // A mock session ID
+        public string SessionId { get; private set; }
 
         /*
          * Start the HTTPS server at the beginning of a test run

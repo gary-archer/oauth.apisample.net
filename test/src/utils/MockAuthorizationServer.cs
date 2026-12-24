@@ -90,7 +90,7 @@ namespace FinalApi.Test.Utils
                 { "iss", options.Issuer },
                 { "aud", options.Audience },
                 { "scope", options.Scope },
-                { "delegation_id", options.DelegationId },
+                { "delegation_id", options.SessionId },
                 { "client_id", "TestClient" },
                 { "sub", options.Subject },
                 { "manager_id", options.ManagerId },
