@@ -50,7 +50,7 @@ namespace FinalApi.Logic.Services
         }
 
         /*
-         * A simple example of applying domain specific claims
+         * The example authorization uses both access token claims and extra authorization data
          */
         private bool IsUserAuthorizedForCompany(Company company)
         {
@@ -68,7 +68,7 @@ namespace FinalApi.Logic.Services
             }
 
             // Apply a business rule that links the user's regions to the region of a company resource
-            return this.claims.Extra.Regions.Any(ur => ur == company.Region);
+            return this.claims.ExtraData.Regions.Any(ur => ur == company.Region);
         }
 
         /*

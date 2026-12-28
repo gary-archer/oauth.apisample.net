@@ -20,8 +20,8 @@ namespace FinalApi.Logic.Controllers
             var claimsPrincipal = (this.User as CustomClaimsPrincipal)!;
 
             return new ClientUserInfo(
-                claimsPrincipal.Extra.Title,
-                claimsPrincipal.Extra.Regions.ToArray());
+                claimsPrincipal.ExtraData.Title,
+                claimsPrincipal.ExtraData.Regions.ToArray());
         }
     }
 }

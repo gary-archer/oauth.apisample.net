@@ -5,12 +5,12 @@ namespace FinalApi.Middleware.Claims
     /*
      * Represents extra authorization values not received in access tokens
      */
-    public class ExtraClaims
+    public class ExtraAuthorizationData
     {
         /*
          * The default constructor for deserialization
          */
-        public ExtraClaims()
+        public ExtraAuthorizationData()
         {
             this.Title = string.Empty;
             this.Regions = [];
@@ -19,7 +19,7 @@ namespace FinalApi.Middleware.Claims
         /*
          * Construct with values from the API's own data
          */
-        public ExtraClaims(string title, string[] regions)
+        public ExtraAuthorizationData(string title, string[] regions)
         {
             this.Title = title;
             this.Regions = regions;

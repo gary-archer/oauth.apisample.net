@@ -34,7 +34,7 @@
         "overrideLevels": {
           "Microsoft.AspNetCore": "Error",
           "FinalApi.Middleware.Middleware.CustomAuthenticationHandler": "Error",
-          "FinalApi.Middleware.Claims.ClaimsCache": "Info"
+          "FinalApi.Middleware.Claims.AuthorizationCache": "Info"
         }
       }
     ]

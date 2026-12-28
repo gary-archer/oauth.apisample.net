@@ -8,11 +8,11 @@ namespace FinalApi.Middleware.Claims
     /*
      * Add extra authorization values that you cannot, or do not want to, manage in the authorization server
      */
-    public class ExtraClaimsProvider
+    public class ExtraAuthorizationDataProvider
     {
         private readonly UserRepository userRepository;
 
-        public ExtraClaimsProvider(UserRepository userRepository)
+        public ExtraAuthorizationDataProvider(UserRepository userRepository)
         {
             this.userRepository = userRepository;
         }
@@ -21,7 +21,7 @@ namespace FinalApi.Middleware.Claims
          * Get extra values from the API's own data
          */
         #pragma warning disable 1998
-        public async Task<ExtraClaims> LookupExtraClaimsAsync(JwtClaims jwtClaims, IServiceProvider serviceProvider)
+        public async Task<ExtraAuthorizationData> GetAsync(JwtClaims jwtClaims, IServiceProvider serviceProvider)
         {
             var managerId = ClaimsReader.GetStringClaim(jwtClaims, ClaimNames.ManagerId);
             return this.userRepository.GetUserInfoForManagerId(managerId);

@@ -70,8 +70,7 @@
             using (var container = this.services.BuildServiceProvider())
             {
                 var cache = container.GetService<IDistributedCache>();
-                this.RegisterOAuthDependencies(cache!);
-                this.RegisterClaimsDependencies(cache!, container);
+                this.RegisterOAuthDependencies(cache!, container);
             }
 
             // Register objects needed by application logic
@@ -99,9 +98,9 @@
         }
 
         /*
-         * Register dependencies used for OAuth processing
+         * Register dependencies used for OAuth and claims
          */
-        private void RegisterOAuthDependencies(IDistributedCache cache)
+        private void RegisterOAuthDependencies(IDistributedCache cache, ServiceProvider container)
         {
             // Register the configuration
             this.services.AddSingleton(this.configuration!.OAuth);
@@ -113,28 +112,22 @@
             // Register a singleton to store JWKS keys in a thread safe cache
             var jwksCache = new JwksCache(cache);
             this.services.AddSingleton(new JsonWebKeyResolver(this.configuration.OAuth, jwksCache, this.httpProxy!));
-        }
 
-        /*
-         * Register claims related dependencies
-         */
-        private void RegisterClaimsDependencies(IDistributedCache cache, ServiceProvider container)
-        {
             // Register a cache for extra values from the API's own data
-            var claimsCache = new ClaimsCache(
+            var authorizationDataCache = new AuthorizationCache(
                 cache,
                 container);
-            this.services.AddSingleton(claimsCache);
+            this.services.AddSingleton(authorizationDataCache);
 
-            // Make the claims principal injectable
+            // Register an object to provide extra authorization data, derived from the access token
+            this.services.AddScoped<ExtraAuthorizationDataProvider>();
+
+            // Make the request scoped claims principal injectable
             this.services.AddScoped(ctx =>
             {
                 var claimsPrincipal = ctx.GetService<IHttpContextAccessor>()?.HttpContext?.User as CustomClaimsPrincipal;
                 return claimsPrincipal!;
             });
-
-            // Make the extra claims provider injectable
-            this.services.AddScoped<ExtraClaimsProvider>();
         }
 
         /*

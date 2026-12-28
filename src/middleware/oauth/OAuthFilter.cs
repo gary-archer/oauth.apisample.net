@@ -14,18 +14,18 @@ namespace FinalApi.Middleware.OAuth
      */
     public sealed class OAuthFilter
     {
-        private readonly ClaimsCache cache;
+        private readonly AuthorizationCache cache;
         private readonly AccessTokenValidator accessTokenValidator;
-        private readonly ExtraClaimsProvider extraClaimsProvider;
+        private readonly ExtraAuthorizationDataProvider authorizationDataProvider;
 
         public OAuthFilter(
-            ClaimsCache cache,
+            AuthorizationCache cache,
             AccessTokenValidator accessTokenValidator,
-            ExtraClaimsProvider extraClaimsProvider)
+            ExtraAuthorizationDataProvider authorizationDataProvider)
         {
             this.cache = cache;
             this.accessTokenValidator = accessTokenValidator;
-            this.extraClaimsProvider = extraClaimsProvider;
+            this.authorizationDataProvider = authorizationDataProvider;
         }
 
         /*
@@ -43,23 +43,21 @@ namespace FinalApi.Middleware.OAuth
             // Validate the JWT access token on every API request, in a zero trust manner
             var jwtClaims = await this.accessTokenValidator.ValidateTokenAsync(accessToken);
 
-            // If cached extra values already exist for this token then return them immediately
+            // Look up cached authorization values
             var accessTokenHash = this.Sha256(accessToken);
-            var extraClaims = await this.cache.GetItemAsync(accessTokenHash);
-            if (extraClaims != null)
+            var extraData = await this.cache.GetUserAttributesAsync(accessTokenHash);
+            if (extraData != null)
             {
-                return this.CreateClaimsPrincipal(jwtClaims, extraClaims);
+                return this.CreateClaimsPrincipal(jwtClaims, extraData);
             }
 
-            // Look up extra authorization values not in the JWT
-            extraClaims = await this.extraClaimsProvider.LookupExtraClaimsAsync(jwtClaims, request.HttpContext.RequestServices);
-
-            // Cache the extra values for subsequent requests with the same access token
+            // On the first request with a particular access token, look up extra authorization values
+            extraData = await this.authorizationDataProvider.GetAsync(jwtClaims, request.HttpContext.RequestServices);
             var exp = ClaimsReader.GetIntegerClaim(jwtClaims, ClaimNames.Exp);
-            await this.cache.SetItemAsync(accessTokenHash, extraClaims, exp);
+            await this.cache.SetUserAttributesAsync(accessTokenHash, extraData, exp);
 
-            // Return the final claims used by the API's authorization logic
-            return this.CreateClaimsPrincipal(jwtClaims, extraClaims);
+            // Return a useful claims principal for the API's authorization logic
+            return this.CreateClaimsPrincipal(jwtClaims, extraData);
         }
 
         /*
@@ -78,10 +76,10 @@ namespace FinalApi.Middleware.OAuth
         /*
          * This API uses an object based .NET claims principal instead of string claims
          */
-        private CustomClaimsPrincipal CreateClaimsPrincipal(JwtClaims jwtClaims, ExtraClaims extraClaims)
+        private CustomClaimsPrincipal CreateClaimsPrincipal(JwtClaims jwtClaims, ExtraAuthorizationData extraData)
         {
             var identity = new ClaimsIdentity("Bearer", ClaimNames.Subject, null);
-            return new CustomClaimsPrincipal(jwtClaims, extraClaims, identity);
+            return new CustomClaimsPrincipal(jwtClaims, extraData, identity);
         }
     }
 }

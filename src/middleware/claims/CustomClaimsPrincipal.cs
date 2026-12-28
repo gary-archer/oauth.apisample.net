@@ -8,15 +8,15 @@ namespace FinalApi.Middleware.Claims
      */
     public class CustomClaimsPrincipal : ClaimsPrincipal
     {
-        public CustomClaimsPrincipal(JwtClaims jwtClaims, ExtraClaims extraClaims, ClaimsIdentity identity)
+        public CustomClaimsPrincipal(JwtClaims jwtClaims, ExtraAuthorizationData extraData, ClaimsIdentity identity)
             : base(identity)
         {
             this.Jwt = jwtClaims;
-            this.Extra = extraClaims;
+            this.ExtraData = extraData;
         }
 
         public JwtClaims Jwt { get; private set; }
 
-        public ExtraClaims Extra { get; private set; }
+        public ExtraAuthorizationData ExtraData { get; private set; }
     }
 }

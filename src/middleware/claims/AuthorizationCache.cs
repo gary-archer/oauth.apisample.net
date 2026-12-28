@@ -11,23 +11,23 @@ namespace FinalApi.Middleware.Claims
     /*
      * A singleton memory cache for extra authorization values
      */
-    public sealed class ClaimsCache
+    public sealed class AuthorizationCache
     {
         private readonly IDistributedCache cache;
         private readonly int timeToLiveMinutes;
         private readonly ILogger debugLogger;
 
-        public ClaimsCache(IDistributedCache cache, ServiceProvider container)
+        public AuthorizationCache(IDistributedCache cache, ServiceProvider container)
         {
             this.cache = cache;
             this.timeToLiveMinutes = 15;
-            this.debugLogger = container.GetService<ILoggerFactory>()!.CreateLogger<ClaimsCache>();
+            this.debugLogger = container.GetService<ILoggerFactory>()!.CreateLogger<AuthorizationCache>();
         }
 
         /*
          * Add an item to the cache and do not exceed the token's expiry or the configured time to live
          */
-        public async Task SetItemAsync(string accessTokenHash, ExtraClaims claims, int expiry)
+        public async Task SetUserAttributesAsync(string accessTokenHash, ExtraAuthorizationData data, int expiry)
         {
             var now = DateTimeOffset.UtcNow;
             var epochSeconds = now.ToUnixTimeSeconds();
@@ -39,7 +39,7 @@ namespace FinalApi.Middleware.Claims
                     secondsToCache = this.timeToLiveMinutes * 60;
                 }
 
-                var json = JsonSerializer.Serialize(claims);
+                var json = JsonSerializer.Serialize(data);
                 var bytes = Encoding.UTF8.GetBytes(json);
 
                 var options = new DistributedCacheEntryOptions
@@ -55,7 +55,7 @@ namespace FinalApi.Middleware.Claims
         /*
          * Read an item from the cache or return null if not found
          */
-        public async Task<ExtraClaims?> GetItemAsync(string accessTokenHash)
+        public async Task<ExtraAuthorizationData?> GetUserAttributesAsync(string accessTokenHash)
         {
             var bytes = await this.cache.GetAsync(accessTokenHash);
             if (bytes == null)
@@ -65,7 +65,7 @@ namespace FinalApi.Middleware.Claims
 
             this.debugLogger.LogDebug($"Found existing item in cache (hash: {accessTokenHash})");
             var json = Encoding.UTF8.GetString(bytes);
-            return JsonSerializer.Deserialize<ExtraClaims>(json)!;
+            return JsonSerializer.Deserialize<ExtraAuthorizationData>(json)!;
         }
     }
 }
