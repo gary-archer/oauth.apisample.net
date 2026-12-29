@@ -1,8 +1,6 @@
 {
   "api": {
     "port": 8000,
-    "sslCertificateFileName": "./certs/authsamples-dev.ssl.p12",
-    "sslCertificatePassword": "Password1",
     "useProxy": false,
     "proxyUrl": "http://host.docker.internal:8888"
   },
