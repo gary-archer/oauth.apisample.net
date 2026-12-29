@@ -53,7 +53,7 @@
             loggerFactory.Configure(builder.Logging, configuration.Logging);
             builder.Services.AddSingleton(configuration);
 
-            // Listen over HTTPS if we configure certificate details, or HTTP otherwise
+            // Listen over HTTP on a low privilege port
             builder.WebHost
                 .UseKestrel(options =>
                 {
