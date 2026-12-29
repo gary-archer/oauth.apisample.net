@@ -103,7 +103,7 @@ namespace FinalApi.Test
             // Get an access token for the end user of this test
             var jwtOptions = new MockTokenOptions(this.fixture);
             jwtOptions.UseStandardUser();
-            jwtOptions.Audience = "api.other.com";
+            jwtOptions.Audience = "https://api.other.com";
             var accessToken = this.fixture.MockAuthorizationServer.IssueAccessToken(jwtOptions);
 
             // Call the API and ensure a 401 response

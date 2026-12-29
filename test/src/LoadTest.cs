@@ -39,7 +39,7 @@ namespace FinalApi.Test
 
             // Create the API client
             var useProxy = false;
-            var apiBaseUrl = "https://api.authsamples-dev.com:446";
+            var apiBaseUrl = "https://api.authsamples-dev.com:444/investments";
             this.apiClient = new ApiClient(apiBaseUrl, useProxy);
 
             // Create a mock delegation ID for testing

@@ -57,16 +57,7 @@
             builder.WebHost
                 .UseKestrel(options =>
                 {
-                    options.Listen(IPAddress.Any, configuration.Api.Port, listenOptions =>
-                    {
-                        if (!string.IsNullOrWhiteSpace(configuration.Api.SslCertificateFileName) &&
-                            !string.IsNullOrWhiteSpace(configuration.Api.SslCertificatePassword))
-                        {
-                            listenOptions.UseHttps(
-                                configuration.Api.SslCertificateFileName,
-                                configuration.Api.SslCertificatePassword);
-                        }
-                    });
+                    options.Listen(IPAddress.Any, configuration.Api.Port);
                 });
 
             // Do custom JWT authentication, to create a useful claims principal and to control OAuth error handling.

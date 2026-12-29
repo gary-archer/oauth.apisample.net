@@ -24,8 +24,15 @@ The logs include identity attributes from OAuth JWT access tokens.
 
 ## Local Development Quick Start
 
-Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#real-world-oauth-development-urls) on a local computer.  
+Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+
+### Prerequisites
+
+Your local computer must have the following tools:
+
+- A .NET 10+ SDK
+- OpenSSL 3+
+- Docker and Docker Compose
 
 ### Administrator Setup
 
@@ -36,7 +43,7 @@ First, add DNS entries to your `/etc/hosts` file:
 127.0.0.1 localhost api.authsamples-dev.com login.authsamples-dev.com
 ```
 
-Make sure OpenSSL 3+ is installed, specify a secrets folder, then create development certificates:
+Then specify a secrets folder and create development certificates:
 
 ```bash
 export SECRETS_FOLDER="$HOME/secrets"
@@ -44,7 +51,7 @@ mkdir -p "$SECRETS_FOLDER"
 ./certs/create.sh
 ```
 
-Then, configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the SSL root certificate at the following location:
+If required, configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the SSL root certificate at the following location:
 
 ```text
 ./certs/authsamples-dev.ca.crt
@@ -52,7 +59,8 @@ Then, configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/mas
 
 ### Run the Code
 
-Install a .NET 10+ SDK, then run the API, which does not require admin permissions:
+Then run the API, which does not require admin permissions.  
+The script also runs an API gateway that exposes the API at *https://api.authsamples-dev.com:444/investments*.  
 
 ```bash
 ./start.sh
@@ -86,6 +94,7 @@ Then run integration tests and a load test:
 ## Infrastructure
 
 * Kestrel is the HTTP server that hosts the API endpoints.
+* Apache APISIX exposes the API at an HTTPS URL during development.
 * AWS Cognito is used as the default authorization server.
 * The [jose-jwt](https://github.com/dvsekhvalnov/jose-jwt) library manages in-memory JWT validation.
 * The project includes API deployment resources for Docker and Kubernetes.

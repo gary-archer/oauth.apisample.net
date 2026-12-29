@@ -122,14 +122,11 @@ namespace FinalApi.Middleware.OAuth
                 throw ErrorFactory.CreateClient401Error("The issuer claim had an unexpected value");
             }
 
-            // Check the expected audience, and Cognito does not issue an audience claim to access tokens
-            if (!string.IsNullOrWhiteSpace(this.configuration.Audience))
+            // Check the expected audience
+            var audiences = claims.GetAudiences();
+            if (!audiences.Contains(this.configuration.Audience))
             {
-                var audiences = claims.GetAudiences();
-                if (!audiences.Contains(this.configuration.Audience))
-                {
-                    throw ErrorFactory.CreateClient401Error("The audience claim had an unexpected value");
-                }
+                throw ErrorFactory.CreateClient401Error("The audience claim had an unexpected value");
             }
 
             // Check that the JWT is not expired

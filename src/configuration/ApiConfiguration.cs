@@ -7,10 +7,6 @@ namespace FinalApi.Configuration
     {
         public required int Port { get; set; }
 
-        public required string SslCertificateFileName { get; set; }
-
-        public required string SslCertificatePassword { get; set; }
-
         public required bool UseProxy { get; set; }
 
         public required string ProxyUrl { get; set; }

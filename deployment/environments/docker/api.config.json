@@ -41,9 +41,9 @@
   },
   "oauth": {
     "issuer":       "https://login.authsamples-dev.com",
-    "audience":     "api.authsamples.com",
+    "audience":     "https://api.authsamples.com",
     "algorithm":    "RS256",
     "scope":        "investments",
-    "jwksEndpoint": "https://login.authsamples-dev.com:447/.well-known/jwks.json"
+    "jwksEndpoint": "https://login.authsamples-dev.com:444/.well-known/jwks.json"
   }
 }
