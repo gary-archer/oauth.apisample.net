@@ -24,7 +24,8 @@ The logs include identity attributes from OAuth JWT access tokens.
 
 ## Local Development Quick Start
 
-Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
+The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
 
 ### Prerequisites
 
