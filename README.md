@@ -9,7 +9,7 @@ The final OAuth secured .NET API code sample, which returns mock `investments` d
 
 ### API Behaviors
 
-The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.\
+The API can run as part of an OAuth end-to-end setup, to serve my blog's frontend clients.  
 Running the API in this manner forces it to be consumer-focused to its clients:
 
 ![SPA and API](./images/spa-and-api.png)
@@ -52,7 +52,7 @@ mkdir -p "$SECRETS_FOLDER"
 ./certs/create.sh
 ```
 
-You may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the SSL root certificate at the following location:
+Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the following SSL root certificate:
 
 ```text
 ./certs/authsamples-dev.ca.crt
@@ -60,12 +60,15 @@ You may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blo
 
 ### Run the Code
 
-Then run the API, which does not require admin permissions.  
-The script also runs an API gateway that exposes the API at *https://api.authsamples-dev.com:444/investments*.  
+Run the API on port 8000 for development:
 
 ```bash
 ./start.sh
 ```
+
+The script also runs an Apache APISIX API gateway that exposes the API at an HTTPS public URL:
+
+- *https://api.authsamples-dev.com:444/investments*.  
 
 ### Test the API
 
@@ -82,20 +85,11 @@ Then run integration tests and a load test:
 ./load_test.sh
 ```
 
-## Further Details
-
-* See the [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) for further information on the API's behaviour.
-* See the [Overview Page](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/net-core-code-sample-overview.mdx) for further details on how to run the API.
-* See the [OAuth Integration Page](*https://github.com/gary-archer/oauth.blog/tree/master/public/posts/net-core-api-oauth-integration.mdx) for some implementation details.
-
 ## Programming Languages
 
-* The API uses C# and .NET.
+* The API uses C# and executes on a .NET 10+ runtime.
 
-## Infrastructure
+## Further Details
 
-* Kestrel is the HTTP server that hosts the API endpoints.
-* Apache APISIX exposes the API at an HTTPS URL during development.
-* AWS Cognito is used as the default authorization server.
-* The [jose-jwt](https://github.com/dvsekhvalnov/jose-jwt) library manages in-memory JWT validation.
-* The project includes API deployment resources for Docker and Kubernetes.
+- The [.NET API](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/net-core-code-sample-overview.mdx) posts explain the setup and OAuth integration.  
+- The [API Journey - Server Side](https://github.com/gary-archer/oauth.blog/tree/master/public/posts/api-journey-server-side.mdx) post provides details on reliability behaviors.
