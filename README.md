@@ -25,7 +25,7 @@ The logs include identity attributes from OAuth JWT access tokens.
 ## Local Development Quick Start
 
 Run the code sample from a terminal on Linux, macOS or Windows (with Git bash).  
-The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-infrastructure-setup.mdx) on a local computer.    
+The API uses [Real World OAuth Development URLs](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/oauth-domain-setup.mdx) on a local computer.    
 
 ### Prerequisites
 
@@ -52,7 +52,7 @@ mkdir -p "$SECRETS_FOLDER"
 ./certs/create.sh
 ```
 
-Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the following SSL root certificate:
+Then, configure [HTTPS Trust](https://github.com/gary-archer/oauth.blog/blob/master/public/posts/developer-ssl-setup.mdx#configure-operating-system-trust) for the development root certificate authority:
 
 ```text
 ./certs/authsamples-dev.ca.crt
@@ -87,7 +87,7 @@ Then run integration tests and a load test:
 
 ## Programming Languages
 
-* The API uses C# and executes on a .NET 10+ runtime.
+* The API uses C# and executes on the ASP.Net runtime.
 
 ## Further Details
 
