@@ -126,7 +126,7 @@ namespace FinalApi.Test
                 // Create a 401 error on request 10, by making the access token act expired
                 if (index == 10)
                 {
-                    accessToken += 'x';
+                    accessToken = $"x{accessToken}";
                 }
 
                 // Create some promises for various API endpoints
