@@ -7,7 +7,7 @@ namespace FinalApi.Test.Utils
     {
         public MockTokenOptions(OAuthTestFixture fixture)
         {
-            this.Issuer = "https://login.authsamples-dev.com";
+            this.Issuer = "https://login.authsamples-dev.com:444";
             this.Audience = "https://api.authsamples.com";
             this.Scope = "openid profile investments";
             this.SessionId = fixture.SessionId;
