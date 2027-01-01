@@ -24,8 +24,8 @@ namespace FinalApi.Test.Utils
 
         public MockAuthorizationServer()
         {
-            var algorithm = "ES256";
-            this.keypair = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            var algorithm = "ES384";
+            this.keypair = ECDsa.Create(ECCurve.NamedCurves.nistP384);
             this.keyId = Guid.NewGuid().ToString();
 
             this.tokenSigningPrivateKey = new Jwk(this.keypair, true);
@@ -96,7 +96,7 @@ namespace FinalApi.Test.Utils
             };
 
             var jwkToUse = jwk ?? this.tokenSigningPrivateKey;
-            return JWT.Encode(payload, jwkToUse, JwsAlgorithm.ES256, headers);
+            return JWT.Encode(payload, jwkToUse, JwsAlgorithm.ES384, headers);
         }
     }
 }
